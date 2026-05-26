@@ -8,7 +8,7 @@ metadata:
   hermes:
     tags: [hermes, setup, configuration, multi-agent, spawning, cli, gateway, development]
     homepage: https://github.com/NousResearch/hermes-agent
-    related_skills: [claude-code, codex, opencode]
+    related_skills: [claude-code, codex, opencode, html-report-hub]
 ---
 
 # Hermes Agent
@@ -423,11 +423,13 @@ Run additional Hermes processes as fully independent subprocesses — separate s
 ### One-Shot Mode
 
 ```
-terminal(command="hermes chat -q 'Research GRPO papers and write summary to ~/research/grpo.md'", timeout=300)
+terminal(command="hermes chat -q 'Research GRPO papers, create a human-facing HTML report using the html-report-hub skill, and reply with the published URL' --skills html-report-hub", timeout=300)
 
 # Background for long tasks:
 terminal(command="hermes chat -q 'Set up CI/CD for ~/myapp'", background=true)
 ```
+
+For spawned agents that create user-facing reports or notes, prefer preloading `--skills html-report-hub` and ask for an HTML Report Hub URL. Markdown remains appropriate for agent-only implementation plans, scratch notes, and repository docs.
 
 ### Interactive PTY Mode (via tmux)
 

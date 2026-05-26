@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [planning, plan-mode, implementation, workflow]
-    related_skills: [writing-plans, subagent-driven-development]
+    related_skills: [writing-plans, subagent-driven-development, html-report-hub]
 ---
 
 # Plan Mode
@@ -23,6 +23,7 @@ For this turn, you are planning only.
 - Do not run mutating terminal commands, commit, push, or perform external actions.
 - You may inspect the repo or other context with read-only commands/tools when needed.
 - Your deliverable is a markdown plan saved inside the active workspace under `.hermes/plans/`.
+- This Markdown plan is agent/internal planning material. If the user asks for a human-facing report or note instead of an implementation plan, use the `html-report-hub` skill and publish an HTML report link.
 
 ## Output requirements
 
