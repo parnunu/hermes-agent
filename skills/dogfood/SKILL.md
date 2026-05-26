@@ -5,14 +5,14 @@ version: 1.0.0
 metadata:
   hermes:
     tags: [qa, testing, browser, web, dogfood]
-    related_skills: []
+    related_skills: [html-report-hub]
 ---
 
 # Dogfood: Systematic Web Application QA Testing
 
 ## Overview
 
-This skill guides you through systematic exploratory QA testing of web applications using the browser toolset. You will navigate the application, interact with elements, capture evidence of issues, and produce a structured bug report.
+This skill guides you through systematic exploratory QA testing of web applications using the browser toolset. You will navigate the application, interact with elements, capture evidence of issues, and produce a structured HTML bug report for users via the HTML Report Hub whenever publishing is in scope.
 
 ## Prerequisites
 
@@ -36,7 +36,7 @@ Follow this 5-phase systematic workflow:
    ```
    {output_dir}/
    ├── screenshots/       # Evidence screenshots
-   └── report.md          # Final report (generated in Phase 5)
+   └── report.html        # Local draft/fallback report (generated in Phase 5)
    ```
 2. Identify the testing scope based on user input.
 3. Build a rough sitemap by planning which pages and features to test:
@@ -117,7 +117,7 @@ For every issue found:
 
 ### Phase 5: Report
 
-Generate the final report using the template at `templates/dogfood-report-template.md`.
+Generate the final user-facing report as HTML using the template at `templates/dogfood-report-template.html` and the `html-report-hub` skill. If the user only needs an internal scratch artifact, a local HTML file in `{output_dir}` is enough; if the report is for the user, publish it to the hub and give the user the live URL.
 
 The report must include:
 1. **Executive summary** with total issue count, breakdown by severity, and testing scope
@@ -128,12 +128,12 @@ The report must include:
    - Description of the issue
    - Steps to reproduce
    - Expected vs actual behavior
-   - Screenshot references (use `MEDIA:<screenshot_path>` for inline images)
+   - Screenshot references as relative `<img src="...">` paths after copying non-secret screenshots into the report's assets directory
    - Console errors if relevant
 3. **Summary table** of all issues
 4. **Testing notes** — what was tested, what was not, any blockers
 
-Save the report to `{output_dir}/report.md`.
+Save the local draft to `{output_dir}/report.html`. For a user-facing deliverable, copy it into the hub as `reports/dogfood/<YYYY-MM-DD-short-slug>.html`, copy any non-secret screenshots under `reports/dogfood/assets/`, run the hub index/check workflow, and share the verified public URL such as `https://parnunu.github.io/html-report-hub/reports/dogfood/<slug>.html`.
 
 ## Tools Reference
 
@@ -158,4 +158,4 @@ Save the report to `{output_dir}/report.md`.
 - **Test navigation flows** — click through multi-step processes end-to-end.
 - **Check responsive behavior** by noting any layout issues visible in screenshots.
 - **Don't forget edge cases**: empty states, very long text, special characters, rapid clicking.
-- When reporting screenshots to the user, include `MEDIA:<screenshot_path>` so they can see the evidence inline.
+- For final user-facing QA reports, prefer the HTML Report Hub URL over raw Markdown or inline media tags. Markdown notes are still fine for agent-only scratch plans and Kanban handoffs.

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dogfood QA Report: {target_name}</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/json" id="report-meta">{
+    "title": "Dogfood QA Report: {target_name}",
+    "project": "dogfood",
+    "topics": ["qa", "browser-testing"],
+    "created_at": "{date}",
+    "author": "Hermes Agent",
+    "summary": "{one_sentence_assessment}",
+    "status": "complete"
+  }</script>
+</head>
+<body class="report-body">
+  <main class="reader-shell">
+    <nav class="reader-nav" aria-label="Report navigation">
+      <a href="../../">← Report hub</a>
+    </nav>
+    <article class="report-article">
+      <p class="eyebrow">dogfood · qa · {date}</p>
+      <h1>Dogfood QA Report: {target_name}</h1>
+
+      <dl>
+        <dt>Target</dt><dd><a href="{target_url}">{target_url}</a></dd>
+        <dt>Scope</dt><dd>{scope_description}</dd>
+        <dt>Tester</dt><dd>Hermes Agent (automated exploratory QA)</dd>
+      </dl>
+
+      <p class="callout"><strong>Overall assessment:</strong> {one_sentence_assessment}</p>
+
+      <h2>Executive Summary</h2>
+      <table>
+        <thead><tr><th>Severity</th><th>Count</th></tr></thead>
+        <tbody>
+          <tr><td>Critical</td><td>{critical_count}</td></tr>
+          <tr><td>High</td><td>{high_count}</td></tr>
+          <tr><td>Medium</td><td>{medium_count}</td></tr>
+          <tr><td>Low</td><td>{low_count}</td></tr>
+          <tr><th>Total</th><th>{total_count}</th></tr>
+        </tbody>
+      </table>
+
+      <h2>Issues</h2>
+      <!-- Repeat this section for each issue found, sorted by severity (Critical first). -->
+      <section class="issue">
+        <h3>Issue #{issue_number}: {issue_title}</h3>
+        <table>
+          <tbody>
+            <tr><th>Severity</th><td>{severity}</td></tr>
+            <tr><th>Category</th><td>{category}</td></tr>
+            <tr><th>URL</th><td><a href="{url_where_found}">{url_where_found}</a></td></tr>
+          </tbody>
+        </table>
+
+        <h4>Description</h4>
+        <p>{detailed_description_of_the_issue}</p>
+
+        <h4>Steps to Reproduce</h4>
+        <ol>
+          <li>{step_1}</li>
+          <li>{step_2}</li>
+          <li>{step_3}</li>
+        </ol>
+
+        <h4>Expected Behavior</h4>
+        <p>{what_should_happen}</p>
+
+        <h4>Actual Behavior</h4>
+        <p>{what_actually_happens}</p>
+
+        <h4>Screenshot</h4>
+        <figure>
+          <img src="{relative_screenshot_path}" alt="Screenshot evidence for issue #{issue_number}">
+          <figcaption>{screenshot_caption}</figcaption>
+        </figure>
+
+        <h4>Console Errors</h4>
+        <pre><code>{console_error_output}</code></pre>
+      </section>
+      <!-- End repeated issue section. -->
+
+      <h2>Issues Summary Table</h2>
+      <table>
+        <thead><tr><th>#</th><th>Title</th><th>Severity</th><th>Category</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>{n}</td><td>{title}</td><td>{severity}</td><td>{category}</td><td>{url}</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Testing Coverage</h2>
+      <h3>Pages Tested</h3>
+      <ul><li>{list_of_pages_visited}</li></ul>
+
+      <h3>Features Tested</h3>
+      <ul><li>{list_of_features_exercised}</li></ul>
+
+      <h3>Not Tested / Out of Scope</h3>
+      <ul><li>{areas_not_covered_and_why}</li></ul>
+
+      <h3>Blockers</h3>
+      <ul><li>{any_issues_that_prevented_testing_certain_areas}</li></ul>
+
+      <h2>Notes</h2>
+      <p>{any_additional_observations_or_recommendations}</p>
+    </article>
+  </main>
+</body>
+</html>
